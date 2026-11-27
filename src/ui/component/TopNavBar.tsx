@@ -1,8 +1,55 @@
-import {Button, Container, Navbar} from "react-bootstrap";
-import {Link} from "@tanstack/react-router";
 
+import { Button, Container, Navbar, Spinner } from "react-bootstrap";
+import { Link } from "@tanstack/react-router";
+import { useContext } from "react";
+import { UserContext } from "../../context/UserContext.ts";
+import { signOut } from "../../authService/FirebaseAuthServce.ts";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 
 export default function TopNavBar() {
+  const loginUser = useContext(UserContext);
+
+  const renderLoginContainer = () => {
+    if (loginUser) {
+      return (
+        <div>
+          <span className="text-white">
+            {loginUser.email}
+          </span>
+
+          <Button variant="warning" className="ms-2">
+            <FontAwesomeIcon
+              icon={faCartShopping}
+              shake
+              style={{ color: "rgb(223, 159, 187)" }}
+            />
+          </Button>
+
+          <Button
+            variant="danger"
+            className="ms-2"
+            onClick={async () => {
+              await signOut();
+            }}
+          >
+            Logout
+          </Button>
+        </div>
+      );
+    } else if (loginUser == null) {
+      return (
+        <Link to="/login/login">
+          <Button variant="light">
+            Login
+          </Button>
+        </Link>
+      );
+    } else {
+      return <Spinner variant="light" />;
+    }
+  };
+
   return (
     <Navbar
       className="bg-body-tertiary"
@@ -22,9 +69,7 @@ export default function TopNavBar() {
         <Navbar.Toggle />
 
         <Navbar.Collapse className="justify-content-end">
-          <Button variant="light">
-            Login
-          </Button>
+          {renderLoginContainer()}
         </Navbar.Collapse>
       </Container>
     </Navbar>
