@@ -8,7 +8,7 @@ interface Props{
 /*<Card.Img variant="top" src={dto.imageUrl} height={120}/>*/
 export default function ProductCard({dto}: Props){
   return(
-    <Card style={{ width: "18rem" }}>
+    <Card style={{ width: "18rem", height: "100%" }}>
       <div
         style = {{
           width: "100%",
@@ -25,7 +25,11 @@ export default function ProductCard({dto}: Props){
         <Card.Title style={{height: "4rem"}}>{dto.name}</Card.Title>
         <Card.Text>
           ${dto.price.toLocaleString()}<br/>
-        {dto.hasStock ? "Yes" : "Out of Stock"}
+          {dto.hasStock ? (
+            <span className="text-success">✔ In Stock</span>
+          ) : (
+            <span className="text-danger">✘ Out of Stock</span>
+          )}
       </Card.Text>
       <Link
         to ={"/products/$productId"}

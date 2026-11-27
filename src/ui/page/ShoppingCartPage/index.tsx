@@ -1,0 +1,68 @@
+import { useNavigate } from "@tanstack/react-router";
+import { useContext, useEffect, useState } from "react";
+import { Button, Container } from "react-bootstrap";
+
+import { UserContext } from "../../../context/UserContext";
+import { getUserCart } from "../../../api/cartItemApi";
+import type {CartItemDto} from "../../../data/cartItem/cartItem.type";
+
+import TopNavBar from "../../component/TopNavBar";
+import LoadingContainer from "../../component/LoadingContainer";
+import CartTable from "./component/CartTable";
+
+export default function ShoppingCartPage() {
+  const navigate = useNavigate({ from: "/shoppingcart" });
+  const loginUser = useContext(UserContext);
+
+  const [userCartList, setUserCartList] = useState<CartItemDto[] | undefined>(
+    undefined
+  );
+  const [isLoading, setIsLoading] = useState(true);
+
+  const calTotal = (userCartList: CartItemDto[]) => {
+    return userCartList.reduce(
+      (total, cartItem) => total + cartItem.cartQuantity * cartItem.price,
+      0
+    );
+  };
+
+  useEffect(() => {
+    const fetchUserCart = async () => {
+      const responseData = await getUserCart();
+      setUserCartList(responseData);
+      setIsLoading(false);
+    };
+
+    if (loginUser) {
+      void fetchUserCart();
+    } else if (loginUser === null) {
+      void navigate({ to: "/login/login" });
+    }
+  }, [loginUser, navigate]);
+
+  return (
+    <>
+      <TopNavBar />
+
+      <Container>
+        <h1>Shopping Cart</h1>
+
+        {userCartList && !isLoading ? (
+          <>
+            <CartTable userCartList={userCartList} />
+
+            <h2>
+              Total: ${calTotal(userCartList).toLocaleString()}
+            </h2>
+
+            <Button variant="success">
+              Confirm Payment
+            </Button>
+          </>
+        ) : (
+          <LoadingContainer />
+        )}
+      </Container>
+    </>
+  );
+}

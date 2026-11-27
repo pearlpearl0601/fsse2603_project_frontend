@@ -18,16 +18,18 @@ export default function TopNavBar() {
             {loginUser.email}
           </span>
 
-          <Button variant="warning" className="ms-2">
-            <FontAwesomeIcon
-              icon={faCartShopping}
-              shake
-              style={{ color: "rgb(223, 159, 187)" }}
-            />
-          </Button>
+          <Link to="/shoppingcart/">
+            <Button variant="warning" className="ms-2">
+              <FontAwesomeIcon
+                icon={faCartShopping}
+                shake
+                style={{ color: "rgb(223, 159, 187)" }}
+              />
+            </Button>
+          </Link>
 
           <Button
-            variant="danger"
+            variant="secondary"
             className="ms-2"
             onClick={async () => {
               await signOut();
@@ -52,8 +54,7 @@ export default function TopNavBar() {
 
   return (
     <Navbar
-      className="bg-body-tertiary"
-      bg="dark"
+      style={{ backgroundColor: "#ec407a" }}
       data-bs-theme="dark"
     >
       <Container>

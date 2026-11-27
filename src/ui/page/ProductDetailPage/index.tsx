@@ -1,13 +1,16 @@
-import { useEffect, useState } from "react";
+import {useContext, useEffect, useState} from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { Button, Container, Stack } from "react-bootstrap";
+import {Button, Container, Spinner, Stack} from "react-bootstrap";
 
 import { getProductByPid } from "../../../api/productApi.ts";
 import TopNavBar from "../../component/TopNavBar.tsx";
 import QuantitySelector from "../../component/QuantitySelector.tsx";
 import LoadingContainer from "../../component/LoadingContainer.tsx";
+import {UserContext} from "../../../context/UserContext.ts";
 
 import type { ProductDto } from "../../../data/product/product.type.ts";
+import { putCartItem } from "../../../api/cartItemApi";
+
 
 export default function ProductDetailPage() {
   const { productId } = useParams({
@@ -26,6 +29,11 @@ export default function ProductDetailPage() {
 
   const [quantity, setQuantity] = useState(1);
 
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [isSuccessAddToCart, setIsSuccessAddToCart] = useState(false);
+
+  const loginUser = useContext(UserContext);
+
   const handleQuantityMinusOne = () => {
     if (quantity > 1) {
       setQuantity((prevState) => prevState - 1);
@@ -38,7 +46,23 @@ export default function ProductDetailPage() {
     }
   };
 
-  useEffect(() => {
+  const handleAddToCart = async () => {
+    if(loginUser === null) {
+      void navigate({to: "login"});
+    }
+
+      if( productDto && loginUser){
+        setIsAddingToCart(true);
+        await putCartItem(productDto.pid,quantity);
+        setIsAddingToCart(false);
+        setIsSuccessAddToCart(true);
+        setTimeout(()=>{
+          setIsSuccessAddToCart(false);
+        }, 3000);
+      }
+    }
+
+    useEffect(() => {
     const fetchProductByPid = async () => {
       try {
         const responseData = await getProductByPid(productId);
@@ -93,13 +117,23 @@ export default function ProductDetailPage() {
             handleQuantityPlusOne={handleQuantityPlusOne}
           />
 
+          {
+            isSuccessAddToCart
+            ?(
+              <Button variant="success" className="ms-3" disabled={true}>Added to cart</Button>
+              ):(
+
           <Button
-            className="ms-2"
+            className="ms-3"
             disabled={productDto.stock <= 0}
+            onClick={handleAddToCart}
           >
-            Add to Cart
+          {isAddingToCart ? <Spinner/>: "Add to Cart"}
           </Button>
+              )
+          }
         </Stack>
+
       </Container>
     </>
   );
