@@ -26,6 +26,39 @@ export default function ShoppingCartPage() {
     );
   };
 
+  const handleQuantityChangeByPid=(pid: number, quantity: number)=> {
+    if (userCartList) {
+      setUserCartList(userCartList.map((cartItem) => {
+        if (cartItem.pid === pid) {
+          cartItem.cartQuantity = quantity;
+        }
+        return cartItem;
+      }));
+    }
+  }
+
+  /*longer method*/
+      /*const updatedUserCartList = userCartList.map((cartItem)=>{
+        if(cartItem.pid === pid){
+          cartItem.cartQuantity = quantity;
+        }
+        return cartItem;
+      });
+      setUserCartList(updatedUserCartList);
+    }
+  }*/
+
+  const handleDeleteByPid = (pid: number) => {
+    if(userCartList){
+      setUserCartList(
+        userCartList.filter((cartItem)=>(
+          cartItem.pid !==pid //if pid is not equal to pid, then return true
+        ))
+      )
+    }
+
+  }
+
   useEffect(() => {
     const fetchUserCart = async () => {
       const responseData = await getUserCart();
@@ -49,7 +82,11 @@ export default function ShoppingCartPage() {
 
         {userCartList && !isLoading ? (
           <>
-            <CartTable userCartList={userCartList} />
+            <CartTable
+              userCartList={userCartList}
+              handleQuantityChangeByPid={handleQuantityChangeByPid}
+              handleDeleteByPid={handleDeleteByPid}
+            />
 
             <h2>
               Total: ${calTotal(userCartList).toLocaleString()}

@@ -2,13 +2,53 @@ import QuantitySelector from "../../../component/QuantitySelector";
 import { Button } from "react-bootstrap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
-import type { CartItemDto } from "../data/cart/cart.type"; // adjust the path
+import type { CartItemDto } from "../data/cart/cart.type";
+import {deleteCartItem, patchCartItemQuantity} from "../../../../api/cartItemApi.ts";
+import {useState} from "react"; // adjust the path
 
 interface Props {
   cartItem: CartItemDto;
+  handleQuantityChangeByPid: (pid:number, quantity: number)=> void;
+  handleDeleteByPid : (pid: number)=> void;
 }
 
-export default function CartTableRow({ cartItem }: Props) {
+
+export default function CartTableRow({ cartItem,
+                                       handleQuantityChangeByPid,
+                                       handleDeleteByPid
+                                      }: Props) {
+  const [isQuantityChanging, setIsQuantityChanging] = useState(false);
+  const [isDeleting, setIsDeleting]= useState(false);
+
+  const handleMinusOneClick = async() => {
+    if(cartItem.cartQuantity <=1){
+      return;
+    }
+
+    setIsQuantityChanging(true);
+    await patchCartItemQuantity(cartItem.pid, cartItem.cartQuantity-1);
+    handleQuantityChangeByPid(cartItem.pid, cartItem.cartQuantity-1);
+    setIsQuantityChanging(false);
+  }
+
+  const handlePlusOneClick = async() => {
+    if(cartItem.cartQuantity >= cartItem.stock){
+      return;
+    }
+
+    setIsQuantityChanging(true);
+    await patchCartItemQuantity(cartItem.pid, cartItem.cartQuantity+1);
+    handleQuantityChangeByPid(cartItem.pid, cartItem.cartQuantity+1);
+    setIsQuantityChanging(false);
+  }
+
+  const handleDeleteClick = async() => {
+    setIsDeleting(true);
+    await deleteCartItem(cartItem.pid);
+    handleDeleteByPid(cartItem.pid);
+    setIsDeleting(false);
+  }
+
   return (
     <tr>
       <td>
@@ -26,8 +66,9 @@ export default function CartTableRow({ cartItem }: Props) {
       <td>
         <QuantitySelector
           quantity={cartItem.cartQuantity}
-          handleQuantityMinusOne={() => {}}
-          handleQuantityPlusOne={() => {}}
+          handleQuantityMinusOne={handleMinusOneClick}
+          handleQuantityPlusOne={handlePlusOneClick}
+          isLoading={isQuantityChanging}
         />
       </td>
 
@@ -36,7 +77,7 @@ export default function CartTableRow({ cartItem }: Props) {
       </td>
 
       <td>
-        <Button variant="danger">
+        <Button variant="danger" disabled={isDeleting} onClick={handleDeleteClick}>
           <FontAwesomeIcon icon={faTrashCan} />
         </Button>
       </td>

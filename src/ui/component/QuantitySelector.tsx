@@ -1,14 +1,19 @@
-import {Button, Stack} from "react-bootstrap";
+import {Button, Spinner, Stack} from "react-bootstrap";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faMinus, faPlus} from "@fortawesome/free-solid-svg-icons";
 
 interface Props {
-  quantity: number
-  handleQuantityMinusOne: ()=> void
-  handleQuantityPlusOne: ()=> void
+  quantity: number;
+  handleQuantityMinusOne: ()=> void;
+  handleQuantityPlusOne: ()=> void;
+  isLoading: boolean;
 }
 
 export default function QuantitySelector({
-                                           quantity, handleQuantityPlusOne, handleQuantityMinusOne
-
+                                           quantity,
+                                           handleQuantityPlusOne,
+                                           handleQuantityMinusOne,
+                                           isLoading
                                          }: Props){
 
   return(
@@ -16,18 +21,27 @@ export default function QuantitySelector({
     <Stack direction= "horizontal">
 <Button
   onClick={handleQuantityMinusOne}
-  className = "me-1"  /*me = margin end*/
+  className = "me-1"
   style = {{height:30, width:30, padding:0}}
-> -
+  disabled={isLoading}
+>
+  <FontAwesomeIcon icon={faMinus}/>
 </Button>
 
-  <div style = {{height:30, width:30, padding:0, textAlign:"center"}}> {quantity} </div>
+{
+  isLoading
+  ? <Spinner/>
+    :<div style = {{height:30, width:30, padding:0, textAlign:"center"}}> {quantity} </div>
+}
+
 
   <Button
     onClick={handleQuantityPlusOne}
     className= "ms-1"
 				style = {{height:30, width:30, padding:0}}
-> +
+        disabled={isLoading}
+>
+    <FontAwesomeIcon icon={faPlus}/>
 </Button>
 </Stack>
 )

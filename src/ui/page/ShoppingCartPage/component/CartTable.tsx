@@ -4,9 +4,14 @@ import type { CartItemDto } from "../data/cartItem/cartItem.type"; // adjust the
 
 interface Props {
   userCartList: CartItemDto[];
+  handleQuantityChangeByPid: (pid:number, quantity: number)=> void; /*need to put in son too*/
+  handleDeleteByPid : (pid: number)=> void;
 }
 
-export default function CartTable({ userCartList }: Props) {
+export default function CartTable({ userCartList,
+                                    handleQuantityChangeByPid,
+                                    handleDeleteByPid
+                                  }: Props) {
   return (
     <Table className="align-middle">
       <thead>
@@ -25,6 +30,8 @@ export default function CartTable({ userCartList }: Props) {
         <CartTableRow
           key={cartItem.pid}
           cartItem={cartItem}
+          handleQuantityChangeByPid={handleQuantityChangeByPid}
+          handleDeleteByPid={handleDeleteByPid}
         />
       ))}
       </tbody>

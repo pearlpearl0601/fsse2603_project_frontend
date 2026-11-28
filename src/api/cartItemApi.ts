@@ -14,11 +14,28 @@ const baseUrl = "http://localhost:8080" ;
     return response.data ;
   }
 export async function putCartItem(pid: number, quantity: number){
-  /*no return*/
-  await axios.put<CartItemDto[] >(
+  /*no return, 204*/
+  await axios.put(
     `${baseUrl}/cart/items/${pid}/${quantity}`,
     null,
     await getAuthConfig()
   );
 
+}
+
+export async function patchCartItemQuantity(pid: number, quantity: number){
+    /*no return, 204*/
+    await axios.patch(
+    `${baseUrl}/cart/items/${pid}/${quantity}`,
+    null,
+    await getAuthConfig()
+    );
+}
+
+export async function deleteCartItem(pid: number){
+  /*no return, 204*/
+  await axios.delete(
+    `${baseUrl}/cart/items/${pid}`,
+    await getAuthConfig()
+  );
 }
