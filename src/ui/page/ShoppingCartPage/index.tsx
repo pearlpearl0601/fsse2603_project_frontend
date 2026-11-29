@@ -9,11 +9,12 @@ import type {CartItemDto} from "../../../data/cartItem/cartItem.type";
 import TopNavBar from "../../component/TopNavBar";
 import LoadingContainer from "../../component/LoadingContainer";
 import CartTable from "./component/CartTable";
+import {prepareTransaction} from "../../../api/transactionApi.ts";
 
 export default function ShoppingCartPage() {
   const navigate = useNavigate({ from: "/shoppingcart" });
   const loginUser = useContext(UserContext);
-
+  const [isCheckingout, setIsCheckout] = useState(false);
   const [userCartList, setUserCartList] = useState<CartItemDto[] | undefined>(
     undefined
   );
@@ -59,6 +60,15 @@ export default function ShoppingCartPage() {
 
   }
 
+  const handleCheckoutClick = async () => {
+    setIsCheckout(true);
+    const responseData = await prepareTransaction();
+    navigate({
+      to: "/checkout/$transactionId",
+      params: {transactionId: responseData.tid.toString()}
+    });
+  }
+
   useEffect(() => {
     const fetchUserCart = async () => {
       const responseData = await getUserCart();
@@ -92,7 +102,11 @@ export default function ShoppingCartPage() {
               Total: ${calTotal(userCartList).toLocaleString()}
             </h2>
 
-            <Button variant="success">
+            <Button
+              variant="success"
+              disabled={isCheckingout}
+              onClick={handleCheckoutClick}
+            >
               Confirm Payment
             </Button>
           </>

@@ -68,12 +68,12 @@ export default function ProductDetailPage() {
         const responseData = await getProductByPid(productId);
 
         setProductDto(responseData);
+        setIsLoading(false);
+        //document.title = responseData.name;
       } catch {
         void navigate({ to: "/error" });
-      } finally {
-        setIsLoading(false);
       }
-    };
+    }
 
     void fetchProductByPid();
   }, [productId, navigate]);
