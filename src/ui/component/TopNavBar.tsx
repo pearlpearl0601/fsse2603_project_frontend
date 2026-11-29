@@ -18,7 +18,7 @@ export default function TopNavBar() {
             {loginUser.email}
           </span>
 
-          <Link to="/shoppingcart/">
+          <Link to="/shoppingcart">
             <Button variant="warning" className="ms-2">
               <FontAwesomeIcon
                 icon={faCartShopping}

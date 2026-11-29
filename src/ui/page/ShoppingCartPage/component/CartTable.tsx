@@ -1,6 +1,6 @@
 import { Table } from "react-bootstrap";
 import CartTableRow from "./CartTableRow";
-import type { CartItemDto } from "../data/cartItem/cartItem.type"; // adjust the path if needed
+import type { CartItemDto } from "../../../../data/cartItem/cartItem.type";
 
 interface Props {
   userCartList: CartItemDto[];

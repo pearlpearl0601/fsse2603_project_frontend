@@ -22,7 +22,7 @@ export default function CheckoutPage() {
     setIsPaying(true);
     await processTransactionByTid(transactionId);
     await successTransactionByTid(transactionId);
-    void navigate({to: "/thankyou/"});
+    void navigate({to: "/thankyou"});
   }
 
   useEffect(() => {

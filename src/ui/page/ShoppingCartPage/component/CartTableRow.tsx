@@ -2,7 +2,7 @@ import QuantitySelector from "../../../component/QuantitySelector";
 import { Button } from "react-bootstrap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
-import type { CartItemDto } from "../data/cart/cart.type";
+import type { CartItemDto } from "../../../../data/cartItem/cartItem.type";
 import {deleteCartItem, patchCartItemQuantity} from "../../../../api/cartItemApi.ts";
 import {useState} from "react"; // adjust the path
 

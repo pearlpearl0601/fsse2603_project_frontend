@@ -12,7 +12,7 @@ import CartTable from "./component/CartTable";
 import {prepareTransaction} from "../../../api/transactionApi.ts";
 
 export default function ShoppingCartPage() {
-  const navigate = useNavigate({ from: "/shoppingcart" });
+  const navigate = useNavigate({ from: "/shoppingcart/" });
   const loginUser = useContext(UserContext);
   const [isCheckingout, setIsCheckout] = useState(false);
   const [userCartList, setUserCartList] = useState<CartItemDto[] | undefined>(

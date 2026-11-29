@@ -48,7 +48,7 @@ export default function ProductDetailPage() {
 
   const handleAddToCart = async () => {
     if(loginUser === null) {
-      void navigate({to: "login"});
+      void navigate({to: "/login/login"});
     }
 
       if( productDto && loginUser){
@@ -115,6 +115,7 @@ export default function ProductDetailPage() {
             quantity={quantity}
             handleQuantityMinusOne={handleQuantityMinusOne}
             handleQuantityPlusOne={handleQuantityPlusOne}
+            isLoading={false}
           />
 
           {

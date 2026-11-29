@@ -1,4 +1,4 @@
-export interface CarItemDto{
+export interface CartItemDto{
   pid: number;
   name: string;
   imageUrl: string;
